@@ -28,13 +28,24 @@
         /// </summary>
         private void InitializeComponent()
         {
+            RTB1 = new RichTextBox();
             SuspendLayout();
+            // 
+            // RTB1
+            // 
+            RTB1.Location = new Point(12, 12);
+            RTB1.Name = "RTB1";
+            RTB1.Size = new Size(308, 150);
+            RTB1.TabIndex = 0;
+            RTB1.Text = "";
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(700, 338);
+            Controls.Add(RTB1);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "Form1";
             Text = "Form1";
             Load += Form1_Load;
@@ -42,5 +53,7 @@
         }
 
         #endregion
+
+        private RichTextBox RTB1;
     }
 }

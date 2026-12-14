@@ -57,7 +57,24 @@ namespace Zachlanne_dopasowanie_punktu_SSI
         };
         private void Form1_Load(object sender, EventArgs e)
         {
-
+            int[][,] znaki_wzorcowe = {znaki_wz_1, znaki_wz_2, znaki_wz_3};
+            int[][,] znaki_testowe = { znaki_tst_1, znaki_tst_2, znaki_tst_3 };
+            int wybrana = 1;
+            wybrana -= 1;
+            int x = ZnajdzNajpodobniejszaBitmape(znaki_wzorcowe, znaki_testowe[wybrana]);
+            RTB1.AppendText("Wybrano bitmapę testową nr: "+(wybrana+1)+"\n");
+            RTB1.AppendText("Najbardziej zbliżona to bitmapa wzorcowa nr: " + (x+1));
+        }
+        public int ZnajdzNajpodobniejszaBitmape(int[][,] bitmapyWzorcowe, int[,] bitmapaRozpatrywana)
+        {
+            int najbliższa = 0;
+            List<double> lista = new List<double>();
+            for (int i = 0; i < bitmapyWzorcowe.Length; i++)
+            {
+                lista.Add(-1 * (miara_niepodobienstwa(bitmapyWzorcowe[i], bitmapaRozpatrywana) + miara_niepodobienstwa(bitmapaRozpatrywana, bitmapyWzorcowe[i])));
+            }
+            najbliższa = lista.IndexOf(lista.Max());
+            return najbliższa;
         }
         public double miara_niepodobienstwa(int[,] BA, int[,]BB)
         {
