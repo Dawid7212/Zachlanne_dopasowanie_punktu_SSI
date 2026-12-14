@@ -74,12 +74,13 @@ namespace Zachlanne_dopasowanie_punktu_SSI
                             {
                                 if (BB[k, l] == 1)
                                 {
-                                    double odl_akt = Manhattan(i,j , k, l);
-
+                                    double odl_akt = Manhattan(i, j , k, l);
+                                    //double odl_akt = Euklides(i, j, k, l);
+                                    odl_min = Math.Min(odl_min, odl_akt);
                                 }
                             }
                         }
-
+                        miara += odl_min;
                     }
                 }
             }
